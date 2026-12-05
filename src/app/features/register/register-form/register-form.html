@@ -1,0 +1,102 @@
+<a routerLink="/events" class="mb-6 inline-flex items-center gap-1 text-sm font-medium text-bee-soft hover:text-bee">← Retour aux événements</a>
+
+<div class="mx-auto max-w-2xl">
+  @if (loading()) {
+    <div class="h-96 animate-pulse rounded-3xl bg-white"></div>
+  } @else if (!event()) {
+    <div class="rounded-2xl bg-white p-10 text-center shadow-sm">
+      <p class="text-4xl">🐝</p>
+      <p class="mt-2 font-semibold">Événement introuvable.</p>
+    </div>
+  } @else if (success()) {
+    <div class="rounded-3xl bg-white p-10 text-center shadow-sm ring-2 ring-honey">
+      <p class="text-5xl">🎉</p>
+      <h1 class="mt-3 text-2xl font-extrabold">Inscription confirmée !</h1>
+      <p class="mt-2 text-bee-soft">Redirection vers tes inscriptions…</p>
+    </div>
+  } @else {
+    @let e = event()!;
+    <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-bee/5 sm:p-10">
+      <p class="text-sm font-semibold uppercase tracking-widest text-honey">Inscription</p>
+      <h1 class="mt-1 text-2xl font-extrabold">{{ e.title }}</h1>
+      <p class="mt-1 text-sm text-bee-soft">📅 {{ e.date | date: 'dd MMMM yyyy' }} · 📍 {{ e.location }}</p>
+
+      @if (e.registered >= e.capacity) {
+        <p class="mt-6 rounded-xl bg-red-50 p-4 font-semibold text-red-700">Désolé, cet événement est complet.</p>
+      } @else {
+        @if (registrations.isRegistered(e.id)) {
+          <p class="mt-6 rounded-xl bg-honey-light p-4 text-sm">ℹ️ Une inscription existe déjà pour cet événement sur ce navigateur.</p>
+        }
+
+        <!-- [formGroup] links the <form> to the FormGroup; (ngSubmit) calls submit() -->
+        <form [formGroup]="form" (ngSubmit)="submit()" class="mt-6 space-y-5" novalidate>
+          <div>
+            <label for="fullName" class="mb-1 block text-sm font-semibold">Nom et prénom</label>
+            <input id="fullName" formControlName="fullName" class="field-input" placeholder="Ex. Amira Ben Salah" />
+            @if (showError('fullName')) {
+              <p class="field-error">
+                @if (form.controls.fullName.hasError('required')) { Le nom est obligatoire. }
+                @else { Au moins 3 caractères. }
+              </p>
+            }
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="email" class="mb-1 block text-sm font-semibold">E-mail</label>
+              <input id="email" type="email" formControlName="email" class="field-input" placeholder="prenom.nom@isims.tn" />
+              @if (showError('email')) {
+                <p class="field-error">
+                  @if (form.controls.email.hasError('required')) { L'e-mail est obligatoire. }
+                  @else { Adresse e-mail invalide. }
+                </p>
+              }
+            </div>
+            <div>
+              <label for="phone" class="mb-1 block text-sm font-semibold">Téléphone</label>
+              <input id="phone" type="tel" formControlName="phone" class="field-input" placeholder="Ex. 22123456" />
+              @if (showError('phone')) {
+                <p class="field-error">
+                  @if (form.controls.phone.hasError('required')) { Le téléphone est obligatoire. }
+                  @else { 8 chiffres commençant par 2, 4, 5 ou 9. }
+                </p>
+              }
+            </div>
+          </div>
+
+          <div>
+            <label for="level" class="mb-1 block text-sm font-semibold">Niveau d'études</label>
+            <select id="level" formControlName="level" class="field-input">
+              <option value="" disabled>Choisir…</option>
+              @for (l of levels; track l) {
+                <option [value]="l">{{ l }}</option>
+              }
+            </select>
+            @if (showError('level')) {
+              <p class="field-error">Choisis ton niveau.</p>
+            }
+          </div>
+
+          <div>
+            <label class="flex items-start gap-3 text-sm">
+              <input type="checkbox" formControlName="accept" class="mt-0.5 h-5 w-5 accent-honey" />
+              J'accepte que mes informations soient transmises au club organisateur.
+            </label>
+            @if (showError('accept')) {
+              <p class="field-error">Tu dois accepter pour t'inscrire.</p>
+            }
+          </div>
+
+          @if (serverError()) {
+            <p class="rounded-xl bg-red-50 p-3 text-sm text-red-700">Erreur serveur. Vérifie que json-server tourne puis réessaie.</p>
+          }
+
+          <!-- Disabled while the form is invalid or the request is running -->
+          <button type="submit" class="btn-primary w-full" [disabled]="form.invalid || submitting()">
+            {{ submitting() ? 'Envoi…' : "Confirmer l'inscription" }}
+          </button>
+        </form>
+      }
+    </div>
+  }
+</div>

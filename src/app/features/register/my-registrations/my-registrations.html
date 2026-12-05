@@ -1,0 +1,39 @@
+<h1 class="text-3xl font-extrabold">Mes inscriptions</h1>
+<p class="mt-1 text-bee-soft">{{ registrations.count() }} inscription(s) enregistrée(s)</p>
+
+<div class="mt-6 space-y-4">
+  @if (!registrations.loaded()) {
+    @for (i of [1, 2]; track i) {
+      <div class="h-24 animate-pulse rounded-2xl bg-white"></div>
+    }
+  } @else {
+    @for (r of registrations.registrations(); track r.id) {
+      @let e = eventOf(r);
+      <div class="flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-bee/5 sm:flex-row sm:items-center">
+        @if (e) {
+          <img [src]="e.image" [alt]="e.title" class="h-20 w-full rounded-xl object-cover sm:w-32" />
+        }
+        <div class="flex-1">
+          <p class="font-bold">{{ e?.title ?? 'Événement supprimé' }}</p>
+          @if (e) {
+            <p class="text-sm text-bee-soft">📅 {{ e.date | date: 'dd MMM yyyy' }} · 📍 {{ e.location }}</p>
+          }
+          <!-- slice: built-in pipe, keeps only the first 10 characters of the ISO date -->
+          <p class="mt-1 text-xs text-bee-soft">{{ r.fullName }} · {{ r.level }} · inscrit le {{ r.createdAt | slice: 0 : 10 }}</p>
+        </div>
+        <div class="flex gap-2">
+          @if (e) {
+            <a [routerLink]="['/events', e.id]" class="btn-ghost px-3 py-2 text-sm">Voir</a>
+            <button type="button" class="rounded-xl px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50" (click)="cancel(r)">Annuler</button>
+          }
+        </div>
+      </div>
+    } @empty {
+      <div class="rounded-2xl border-2 border-dashed border-bee/15 bg-white/60 p-10 text-center">
+        <p class="text-4xl">🐝</p>
+        <p class="mt-2 font-semibold">Tu n'es inscrit(e) à aucun événement pour l'instant.</p>
+        <a routerLink="/events" class="btn-primary mt-4">Découvrir les événements</a>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,46 @@
+<a routerLink="/events" class="mb-6 inline-flex items-center gap-1 text-sm font-medium text-bee-soft hover:text-bee">← Retour aux événements</a>
+
+@if (loading()) {
+  <div class="h-96 animate-pulse rounded-3xl bg-white"></div>
+} @else if (notFound()) {
+  <div class="rounded-2xl bg-white p-10 text-center shadow-sm">
+    <p class="text-4xl">🐝</p>
+    <p class="mt-2 font-semibold">Cet événement n'existe pas ou a été supprimé.</p>
+  </div>
+} @else if (event(); as e) {
+  <article class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-bee/5">
+    <img [src]="e.image" [alt]="e.title" class="h-64 w-full object-cover sm:h-80" />
+    <div class="grid gap-8 p-6 sm:p-10 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <span class="rounded-full bg-honey-light px-3 py-1 text-xs font-bold text-bee">{{ e.category }}</span>
+        <h1 class="mt-3 text-3xl font-extrabold">{{ e.title }}</h1>
+        @if (club(); as c) {
+          <p class="mt-2 flex items-center gap-2 font-medium text-bee-soft">
+            <span class="grid h-7 w-7 place-items-center rounded-full text-sm" [style.background-color]="c.color + '22'">{{ c.logo }}</span>
+            Organisé par {{ c.name }}
+          </p>
+        }
+        <p class="mt-6 leading-relaxed text-bee/80">{{ e.description }}</p>
+      </div>
+
+      <aside class="space-y-4 rounded-2xl bg-cream p-6">
+        <!-- titlecase + date with the full French format -->
+        <p><span class="block text-xs font-semibold uppercase text-bee-soft">Date</span>{{ e.date | date: 'EEEE d MMMM yyyy' | titlecase }}</p>
+        <p><span class="block text-xs font-semibold uppercase text-bee-soft">Lieu</span>{{ e.location }}</p>
+        <p>
+          <span class="block text-xs font-semibold uppercase text-bee-soft">Places</span>
+          <span [class.font-bold]="isFull()" [class.text-red-600]="isFull()">{{ e | seatsLeft }}</span>
+          <span class="text-sm text-bee-soft"> ({{ e.registered }}/{{ e.capacity }})</span>
+        </p>
+
+        @if (registrations.isRegistered(e.id)) {
+          <p class="rounded-xl bg-green-100 px-4 py-3 text-center font-semibold text-green-800">✓ Tu es inscrit(e)</p>
+        } @else if (isFull()) {
+          <p class="rounded-xl bg-red-50 px-4 py-3 text-center font-semibold text-red-700">Cet événement est complet</p>
+        } @else {
+          <a [routerLink]="['/register', e.id]" class="btn-primary w-full">S'inscrire</a>
+        }
+      </aside>
+    </div>
+  </article>
+}

@@ -1,0 +1,46 @@
+<header class="sticky top-0 z-30 bg-bee text-cream shadow-md">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <a routerLink="/events" class="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-honey text-lg">🐝</span>
+      <span>Club<span class="text-honey">ee</span></span>
+    </a>
+
+    <button
+      type="button"
+      class="rounded-lg p-2 sm:hidden"
+      (click)="menuOpen.set(!menuOpen())"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Ouvrir le menu"
+    >
+      ☰
+    </button>
+
+    <!-- [class.hidden]: class binding, toggled by the menuOpen signal on mobile -->
+    <ul
+      class="absolute inset-x-0 top-full flex-col gap-1 bg-bee px-4 pb-4 sm:static sm:flex sm:flex-row sm:items-center sm:gap-2 sm:p-0"
+      [class.hidden]="!menuOpen()"
+      [class.flex]="menuOpen()"
+    >
+      <li>
+        <a routerLink="/events" routerLinkActive="bg-honey text-bee" class="nav-link" (click)="menuOpen.set(false)">Événements</a>
+      </li>
+      <li>
+        <a routerLink="/my-registrations" routerLinkActive="bg-honey text-bee" class="nav-link" (click)="menuOpen.set(false)">
+          Mes inscriptions
+          <!-- count() comes from the shared RegistrationService -->
+          <span class="ml-1 rounded-full bg-cream px-2 py-0.5 text-xs font-bold text-bee">{{ registrations.count() }}</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin" routerLinkActive="bg-honey text-bee" class="nav-link" (click)="menuOpen.set(false)">Admin</a>
+      </li>
+      <li class="sm:ml-2">
+        @if (auth.isLoggedIn()) {
+          <button type="button" class="nav-link w-full border border-cream/30 text-left" (click)="logout()">Déconnexion</button>
+        } @else {
+          <a routerLink="/login" class="nav-link border border-honey text-honey" (click)="menuOpen.set(false)">Connexion</a>
+        }
+      </li>
+    </ul>
+  </nav>
+</header>

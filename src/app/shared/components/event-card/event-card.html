@@ -1,0 +1,54 @@
+<!-- [appHighlight]: our custom directive, active when 3 seats or fewer are left -->
+<article
+  class="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-bee/5 transition hover:-translate-y-1 hover:shadow-lg"
+  [appHighlight]="almostFull()"
+>
+  <div class="relative h-44 overflow-hidden">
+    <img [src]="event().image" [alt]="event().title" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+    <!-- uppercase: built-in pipe -->
+    <span class="absolute left-3 top-3 rounded-full bg-bee/85 px-3 py-1 text-xs font-bold tracking-wide text-honey">
+      {{ event().category | uppercase }}
+    </span>
+    @if (almostFull()) {
+      <span class="absolute right-3 top-3 rounded-full bg-honey px-3 py-1 text-xs font-bold text-bee">🔥 Bientôt complet</span>
+    }
+    @if (isFull()) {
+      <span class="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">Complet</span>
+    }
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <div>
+      <p class="text-sm font-medium text-bee-soft">{{ clubName() }}</p>
+      <h3 class="mt-1 text-lg font-bold leading-snug">{{ event().title }}</h3>
+    </div>
+
+    <ul class="space-y-1 text-sm text-bee-soft">
+      <!-- date: built-in pipe with a custom format -->
+      <li>📅 {{ event().date | date: 'dd MMM yyyy' }}</li>
+      <li>📍 {{ event().location }}</li>
+    </ul>
+
+    <div class="mt-auto">
+      <div class="mb-1 flex justify-between text-xs font-medium">
+        <!-- seatsLeft: our custom pipe -->
+        <span [class.text-red-600]="isFull()">{{ event() | seatsLeft }}</span>
+        <span class="text-bee-soft">{{ event().registered }}/{{ event().capacity }}</span>
+      </div>
+      <div class="h-2 overflow-hidden rounded-full bg-bee/10">
+        <div class="h-full rounded-full transition-all" [class.bg-honey]="!isFull()" [class.bg-red-500]="isFull()" [style.width.%]="fillPercent()"></div>
+      </div>
+    </div>
+
+    <div class="flex gap-2 pt-1">
+      <a [routerLink]="['/events', event().id]" class="btn-ghost flex-1 px-3">Détails</a>
+      @if (registered()) {
+        <span class="inline-flex flex-1 items-center justify-center rounded-xl bg-green-100 px-3 text-sm font-semibold text-green-800">✓ Inscrit(e)</span>
+      } @else {
+        <button type="button" class="btn-primary flex-1 px-3" [disabled]="isFull()" (click)="register.emit(event().id)">
+          {{ isFull() ? 'Complet' : "S'inscrire" }}
+        </button>
+      }
+    </div>
+  </div>
+</article>

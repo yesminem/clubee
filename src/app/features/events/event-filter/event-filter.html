@@ -1,0 +1,24 @@
+<div class="flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-bee/5 sm:p-5">
+  <label class="relative block">
+    <span class="sr-only">Rechercher un événement</span>
+    <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2">🔎</span>
+    <!-- #box is a template reference variable: box.value = the text typed -->
+    <input
+      #box
+      type="search"
+      [value]="search()"
+      class="field-input pl-11"
+      placeholder="Rechercher par titre, club ou lieu…"
+      (input)="searchChange.emit(box.value)"
+    />
+  </label>
+
+  <div class="flex flex-wrap gap-2">
+    <button type="button" class="chip" [class.chip-active]="activeCategory() === ''" (click)="categoryChange.emit('')">Toutes</button>
+    @for (cat of categories; track cat) {
+      <button type="button" class="chip" [class.chip-active]="activeCategory() === cat" (click)="categoryChange.emit(cat)">
+        {{ cat }}
+      </button>
+    }
+  </div>
+</div>

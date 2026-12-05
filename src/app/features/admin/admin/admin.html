@@ -1,0 +1,55 @@
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-extrabold">Administration</h1>
+    <p class="text-bee-soft">{{ events().length }} événement(s)</p>
+  </div>
+  <button type="button" class="btn-primary" (click)="editing.set(null)">+ Nouvel événement</button>
+</div>
+
+@if (message()) {
+  <p class="mb-4 rounded-xl bg-green-100 px-4 py-3 font-medium text-green-800">{{ message() }}</p>
+}
+
+<!-- Nested child component: [event] goes down, (saved) and (cancelled) come up -->
+@if (editing() !== undefined) {
+  <div class="mb-8">
+    <app-event-form [event]="editing() ?? null" [clubs]="clubs()" (saved)="onSaved($event)" (cancelled)="editing.set(undefined)" />
+  </div>
+}
+
+@if (loading()) {
+  <div class="h-64 animate-pulse rounded-2xl bg-white"></div>
+} @else {
+  <div class="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-bee/5">
+    <table class="w-full min-w-[640px] text-left text-sm">
+      <thead class="bg-bee text-cream">
+        <tr>
+          <th class="px-4 py-3">Titre</th>
+          <th class="px-4 py-3">Club</th>
+          <th class="px-4 py-3">Date</th>
+          <th class="px-4 py-3">Inscrits</th>
+          <th class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of events(); track e.id; let odd = $odd) {
+          <!-- [ngClass]: built-in directive, adds classes from an object -->
+          <tr class="border-t border-bee/5" [ngClass]="{ 'bg-cream/60': odd, 'bg-honey-light/50': editing()?.id === e.id }">
+            <td class="px-4 py-3 font-medium">{{ e.title }}</td>
+            <td class="px-4 py-3 text-bee-soft">{{ clubName(e.clubId) }}</td>
+            <td class="px-4 py-3 text-bee-soft">{{ e.date | date: 'dd/MM/yyyy' }}</td>
+            <td class="px-4 py-3" [class.text-red-600]="e.registered >= e.capacity" [class.font-semibold]="e.registered >= e.capacity">
+              {{ e.registered }}/{{ e.capacity }}
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button type="button" class="rounded-lg px-3 py-1.5 font-medium hover:bg-honey-light" (click)="editing.set(e)">Modifier</button>
+              <button type="button" class="rounded-lg px-3 py-1.5 font-medium text-red-600 hover:bg-red-50" (click)="remove(e)">Supprimer</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="px-4 py-10 text-center text-bee-soft">Aucun événement. Crée le premier !</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

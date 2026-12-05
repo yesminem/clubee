@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Bee theme: these tokens create utilities like bg-honey, text-bee, bg-cream */
+@theme {
+  --color-honey: #F5B700;
+  --color-honey-light: #FFF4CC;
+  --color-cream: #FFFBF0;
+  --color-bee: #2B2118;
+  --color-bee-soft: #6B5B4B;
+}
+
+body {
+  @apply bg-cream text-bee antialiased;
+}
+
+/* Reusable styles, in the components layer so Tailwind utilities (e.g. pl-11) can still override them */
+@layer components {
+.field-input {
+  @apply w-full rounded-xl border border-bee/15 bg-white px-4 py-2.5 outline-none transition focus:border-honey focus:ring-2 focus:ring-honey/40;
+}
+.field-input.ng-invalid.ng-touched {
+  @apply border-red-400 focus:ring-red-200;
+}
+.field-error {
+  @apply mt-1 text-sm text-red-600;
+}
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-honey px-5 py-2.5 font-semibold text-bee shadow-sm transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-bee/15 px-5 py-2.5 font-medium text-bee transition hover:bg-honey-light;
+}
+}

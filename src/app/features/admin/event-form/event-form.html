@@ -1,0 +1,63 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="rounded-2xl bg-white p-6 shadow-sm ring-2 ring-honey" novalidate>
+  <h2 class="text-xl font-bold">{{ event() ? "Modifier l'événement" : 'Nouvel événement' }}</h2>
+
+  <div class="mt-5 grid gap-5 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label for="title" class="mb-1 block text-sm font-semibold">Titre</label>
+      <input id="title" formControlName="title" class="field-input" />
+      @if (invalid('title')) { <p class="field-error">Titre obligatoire (5 caractères minimum).</p> }
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="description" class="mb-1 block text-sm font-semibold">Description</label>
+      <textarea id="description" formControlName="description" rows="3" class="field-input"></textarea>
+      @if (invalid('description')) { <p class="field-error">Description obligatoire (20 caractères minimum).</p> }
+    </div>
+
+    <div>
+      <label for="clubId" class="mb-1 block text-sm font-semibold">Club</label>
+      <select id="clubId" formControlName="clubId" class="field-input">
+        <option value="" disabled>Choisir un club…</option>
+        @for (c of clubs(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+      </select>
+      @if (invalid('clubId')) { <p class="field-error">Choisis un club.</p> }
+    </div>
+
+    <div>
+      <label for="category" class="mb-1 block text-sm font-semibold">Catégorie</label>
+      <select id="category" formControlName="category" class="field-input">
+        <option value="" disabled>Choisir…</option>
+        @for (cat of categories; track cat) { <option [value]="cat">{{ cat }}</option> }
+      </select>
+      @if (invalid('category')) { <p class="field-error">Choisis une catégorie.</p> }
+    </div>
+
+    <div>
+      <label for="date" class="mb-1 block text-sm font-semibold">Date</label>
+      <input id="date" type="date" formControlName="date" class="field-input" />
+      @if (invalid('date')) {
+        <p class="field-error">
+          @if (form.controls.date.hasError('pastDate')) { La date doit être aujourd'hui ou plus tard. }
+          @else { La date est obligatoire. }
+        </p>
+      }
+    </div>
+
+    <div>
+      <label for="capacity" class="mb-1 block text-sm font-semibold">Capacité</label>
+      <input id="capacity" type="number" min="1" formControlName="capacity" class="field-input" />
+      @if (invalid('capacity')) { <p class="field-error">Au moins 1 place.</p> }
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="location" class="mb-1 block text-sm font-semibold">Lieu</label>
+      <input id="location" formControlName="location" class="field-input" />
+      @if (invalid('location')) { <p class="field-error">Le lieu est obligatoire.</p> }
+    </div>
+  </div>
+
+  <div class="mt-6 flex justify-end gap-2">
+    <button type="button" class="btn-ghost" (click)="cancelled.emit()">Annuler</button>
+    <button type="submit" class="btn-primary" [disabled]="form.invalid">Enregistrer</button>
+  </div>
+</form>

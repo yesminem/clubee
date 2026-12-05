@@ -1,0 +1,220 @@
+{
+  "clubs": [
+    {
+      "id": "1",
+      "name": "IEEE ISIMS",
+      "color": "#1E66B5",
+      "logo": "⚡"
+    },
+    {
+      "id": "2",
+      "name": "Microsoft Club",
+      "color": "#00A4EF",
+      "logo": "💻"
+    },
+    {
+      "id": "3",
+      "name": "Club Robotique",
+      "color": "#E4572E",
+      "logo": "🤖"
+    },
+    {
+      "id": "4",
+      "name": "Club Théâtre",
+      "color": "#8E44AD",
+      "logo": "🎭"
+    },
+    {
+      "id": "5",
+      "name": "Enactus",
+      "color": "#F5B700",
+      "logo": "🌱"
+    },
+    {
+      "id": "6",
+      "name": "Club Photo",
+      "color": "#2B2118",
+      "logo": "📷"
+    }
+  ],
+  "events": [
+    {
+      "id": "2",
+      "title": "Hackathon Smart Campus",
+      "description": "24 heures pour imaginer des solutions qui rendent le campus plus intelligent : énergie, mobilité, services aux étudiants. Équipes de 3 à 5.",
+      "clubId": "1",
+      "category": "Hackathon",
+      "date": "2027-01-16",
+      "location": "Amphi A",
+      "capacity": 80,
+      "registered": 54,
+      "image": "https://picsum.photos/seed/hackathon/600/400"
+    },
+    {
+      "id": "3",
+      "title": "Conférence : l'IA générative au quotidien",
+      "description": "Un chercheur invité présente les usages concrets de l'IA générative, ses limites et les questions éthiques qu'elle soulève.",
+      "clubId": "1",
+      "category": "Conférence",
+      "date": "2026-12-18",
+      "location": "Amphi B",
+      "capacity": 120,
+      "registered": 120,
+      "image": "https://picsum.photos/seed/ia-conf/600/400"
+    },
+    {
+      "id": "4",
+      "title": "Initiation Arduino",
+      "description": "Premiers pas avec Arduino : LED, capteurs et moteurs. Le matériel est fourni par le club.",
+      "clubId": "3",
+      "category": "Workshop",
+      "date": "2026-12-20",
+      "location": "Labo électronique",
+      "capacity": 20,
+      "registered": 18,
+      "image": "https://picsum.photos/seed/arduino/600/400"
+    },
+    {
+      "id": "5",
+      "title": "Compétition de robots suiveurs de ligne",
+      "description": "Construisez et programmez un robot capable de suivre une ligne le plus vite possible. Prix pour les trois premières équipes.",
+      "clubId": "3",
+      "category": "Compétition",
+      "date": "2027-03-06",
+      "location": "Hall principal",
+      "capacity": 40,
+      "registered": 22,
+      "image": "https://picsum.photos/seed/robot/600/400"
+    },
+    {
+      "id": "6",
+      "title": "Soirée d'improvisation théâtrale",
+      "description": "Venez jouer ou simplement regarder : une soirée de matchs d'impro ouverte à tous les niveaux.",
+      "clubId": "4",
+      "category": "Sortie",
+      "date": "2026-12-23",
+      "location": "Foyer des étudiants",
+      "capacity": 60,
+      "registered": 35,
+      "image": "https://picsum.photos/seed/impro/600/400"
+    },
+    {
+      "id": "7",
+      "title": "Atelier expression orale",
+      "description": "Exercices de voix, de posture et de gestion du stress pour réussir vos présentations et entretiens.",
+      "clubId": "4",
+      "category": "Workshop",
+      "date": "2027-01-23",
+      "location": "Salle C3",
+      "capacity": 25,
+      "registered": 9,
+      "image": "https://picsum.photos/seed/oral/600/400"
+    },
+    {
+      "id": "8",
+      "title": "Enactus Social Pitch",
+      "description": "Présentez votre idée de projet à impact social devant un jury de professionnels et gagnez un accompagnement.",
+      "clubId": "5",
+      "category": "Compétition",
+      "date": "2027-02-13",
+      "location": "Amphi A",
+      "capacity": 50,
+      "registered": 47,
+      "image": "https://picsum.photos/seed/pitch/600/400"
+    },
+    {
+      "id": "9",
+      "title": "Visite d'une coopérative agricole",
+      "description": "Sortie d'une journée à la rencontre d'une coopérative locale qui a choisi l'économie solidaire. Transport inclus.",
+      "clubId": "5",
+      "category": "Sortie",
+      "date": "2027-02-27",
+      "location": "Départ parking ISIMS",
+      "capacity": 35,
+      "registered": 12,
+      "image": "https://picsum.photos/seed/coop/600/400"
+    },
+    {
+      "id": "10",
+      "title": "Balade photo dans la médina",
+      "description": "Une matinée de photographie de rue dans la médina de Sfax, avec des conseils de cadrage et de lumière.",
+      "clubId": "6",
+      "category": "Sortie",
+      "date": "2027-01-09",
+      "location": "Bab Diwan",
+      "capacity": 15,
+      "registered": 13,
+      "image": "https://picsum.photos/seed/medina/600/400"
+    },
+    {
+      "id": "11",
+      "title": "Atelier retouche avec Lightroom",
+      "description": "Apprenez à développer vos photos RAW : exposition, couleurs, recadrage et export.",
+      "clubId": "6",
+      "category": "Workshop",
+      "date": "2027-02-06",
+      "location": "Salle informatique B10",
+      "capacity": 20,
+      "registered": 6,
+      "image": "https://picsum.photos/seed/lightroom/600/400"
+    },
+    {
+      "id": "12",
+      "title": "Conférence Cloud & DevOps",
+      "description": "Des ingénieurs présentent leur quotidien : conteneurs, CI/CD et déploiement dans le cloud.",
+      "clubId": "2",
+      "category": "Conférence",
+      "date": "2027-03-13",
+      "location": "Amphi B",
+      "capacity": 100,
+      "registered": 41,
+      "image": "https://picsum.photos/seed/cloud/600/400"
+    },
+    {
+      "id": "13",
+      "title": "Hackathon Green Code",
+      "description": "Un hackathon pour écrire du code plus sobre en énergie. Ouvert aux étudiants de toutes les années.",
+      "clubId": "2",
+      "category": "Hackathon",
+      "date": "2027-04-10",
+      "location": "Salle polyvalente",
+      "capacity": 60,
+      "registered": 19,
+      "image": "https://picsum.photos/seed/greencode/600/400"
+    },
+    {
+      "id": "14",
+      "title": "Concours photo « Mon campus »",
+      "description": "Envoyez votre plus belle photo du campus. Exposition des meilleures images au hall principal.",
+      "clubId": "6",
+      "category": "Compétition",
+      "date": "2027-03-20",
+      "location": "En ligne",
+      "capacity": 100,
+      "registered": 33,
+      "image": "https://picsum.photos/seed/campus/600/400"
+    },
+    {
+      "id": "15",
+      "title": "Conférence : les métiers de l'embarqué",
+      "description": "Rencontre avec des anciens de l'ISIMS qui travaillent dans les systèmes embarqués et l'IoT.",
+      "clubId": "1",
+      "category": "Conférence",
+      "date": "2027-04-17",
+      "location": "Amphi A",
+      "capacity": 90,
+      "registered": 27,
+      "image": "https://picsum.photos/seed/embedded/600/400"
+    }
+  ],
+  "registrations": [],
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@clubee.tn",
+      "password": "admin123",
+      "role": "admin"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
